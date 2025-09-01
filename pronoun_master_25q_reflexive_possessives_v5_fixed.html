@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kru Pai Classroom – Pronoun Master (Reflexive + Possessives)</title>
+  <style>
+    :root{
+      --bg:#f7fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b;
+      --accent:#7c3aed; --good:#16a34a; --bad:#ef4444; --ring:rgba(124,58,237,.18);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-rounded,"Kanit","Poppins",system-ui;background:var(--bg);color:var(--text)}
+    .wrap{max-width:960px;margin:18px auto;padding:16px}
+    .card{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(2,6,23,.06);padding:20px}
+    h1{margin:0;font-size:clamp(22px,3.4vw,36px)}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 16px;border:none;border-radius:12px;font-weight:800;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .primary{background:linear-gradient(180deg,#8b5cf6,#7c3aed);color:#fff;box-shadow:0 10px 18px rgba(124,58,237,.25)}
+    .ghost{background:#eef2ff;color:#312e81}
+    .good{color:var(--good);font-weight:800}
+    .bad{color:var(--bad);font-weight:800}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:800;font-size:12px}
+    .progress{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+    .progress>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#06b6d4);transition:width .35s ease}
+    .qtext{font-size:clamp(18px,3vw,24px);font-weight:900;margin:8px 0}
+    .olist{display:grid;gap:10px;margin-top:8px}
+    .opt{border:2px solid #e5e7eb;border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:700}
+    .opt:hover{border-color:#c7d2fe}
+    .opt.correct{background:#ecfdf5;border-color:#10b981}
+    .opt.wrong{background:#fef2f2;border-color:#f87171}
+    .disabled{pointer-events:none;opacity:.7}
+    .hidden{display:none !important}
+    input[type="text"]{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #e5e7eb;outline:none}
+    input[type="text"]:focus{border-color:#8b5cf6;box-shadow:0 0 0 6px var(--ring)}
+    footer{margin-top:10px;color:var(--muted);font-size:12px;text-align:center}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border-bottom:1px solid #e5e7eb;padding:8px;text-align:left}
+    th{background:#f8fafc}
+    .expbox{margin-top:10px;padding:12px 14px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;font-size:14px;color:#334155}
+
+    /* Brand bar */
+    .kpc-brandbar{
+      position:fixed; top:10px; left:10px; z-index:9999;
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 14px; border-radius:999px;
+      background:linear-gradient(90deg,#fb7185,#f59e0b);
+      color:#ffffff; font-weight:900; letter-spacing:.3px;
+      box-shadow:0 10px 20px rgba(0,0,0,.18);
+      user-select:none;
+    }
+    .kpc-dot{width:28px;height:28px;border-radius:999px;background:#fff;color:#111827;
+      display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  </style>
+</head>
+<body>
+<div class="kpc-brandbar"><div class="kpc-dot">KP</div> Kru Pai Classroom</div>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start" class="card">
+    <h1>Pronoun Master (Reflexive + Possessives)</h1>
+    <div class="muted">รวม 25 ข้อ • สุ่มลำดับ • เฉลยพร้อมคำอธิบายใต้ข้อ</div>
+    <div class="card" style="margin-top:12px">
+      <b>วิธีเล่น</b>
+      <ol style="margin:8px 0 0 18px">
+        <li>ตอบแบบ A–D; เฉลยทันที พร้อม <b>อธิบายหลักการ</b></li>
+        <li>แบ่งหัวข้อ: <span class="pill">Reflexive (10)</span> + <span class="pill">Possessives (15)</span></li>
+        <li>ครบ 25 ข้อ → สรุปคะแนน พร้อมประวัติ 3 รอบล่าสุดของชื่อนี้</li>
+      </ol>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <div style="flex:1 1 280px">
+        <label>ชื่อผู้เล่น</label>
+        <input id="playerName" type="text" placeholder="เช่น Min / 1/3">
+      </div>
+      <div style="align-self:end">
+        <button id="btnStart" class="btn primary">เริ่มทำแบบฝึก ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="card hidden">
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <div class="pill" id="topicPill">Topic</div>
+      <div class="row" style="align-items:center">
+        <div><b id="score">0</b> ✅</div>
+        <div>| <span id="done">0</span>/<span id="total">25</span></div>
+      </div>
+    </div>
+    <div class="progress" style="margin:8px 0 6px"><span id="bar"></span></div>
+    <div class="qtext" id="qtext">Question text</div>
+    <div id="olist" class="olist"></div>
+    <div id="exp" class="expbox hidden"></div>
+    <div class="row" style="margin-top:10px"><button id="btnNext" class="btn ghost hidden">ข้อถัดไป ▶</button></div>
+    <footer id="footerGame"></footer>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary" class="card hidden">
+    <h2>สรุปคะแนน</h2>
+    <div class="muted" id="playerLine">ผู้เล่น: -</div>
+    <div style="margin-top:8px">ได้คะแนน: <b id="finalScore">0</b>/<b id="finalTotal">25</b></div>
+    <div class="card" style="margin-top:12px">
+      <b>สถิติ <span id="statName"></span> (ล่าสุดสูงสุด 3 รอบ)</b>
+      <table><thead><tr><th>รอบ</th><th>วันที่</th><th>เวลา</th><th>คะแนน</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="muted">ยังไม่มีข้อมูล</td></tr></tbody></table>
+      <div id="attemptSummary" class="muted" style="margin-top:6px"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnPlayAgain" class="btn primary">เริ่มรอบใหม่ ▶</button>
+      <button id="btnBackStart" class="btn ghost">กลับหน้าแรก</button>
+    </div>
+  </section>
+
+  <footer>© Kru Pai Classroom</footer>
+</div>
+
+<script>
+const STORAGE_PREFIX = 'pronoun_exam_history_';
+const PASS_SCORE = 20; // เกณฑ์ผ่าน (ปรับได้)
+
+// === Question format ===
+// {topic, q, opts:[A,B,C,D], ans: index, alts: ['other correct strings'], exp:'explanation'}
+
+const QUESTIONS = [
+  // ===== Reflexive (10) =====
+  {topic:'Reflexive', q:'The cat cleaned ____ with its tongue.', opts:['himself','herself','itself','themselves'], ans:2, exp:'cat ใช้ it → รูปสะท้อนของ it คือ itself.'},
+  {topic:'Reflexive', q:'My little sister dressed ____ this morning.', opts:['herself','itself','himself','themselves'], ans:0, exp:'ประธาน she → herself.'},
+  {topic:'Reflexive', q:'Be careful! You might cut ____ with that knife.', opts:['yourself','yourselves','himself','itself'], ans:0, exp:'you (เอกพจน์) → yourself.'},
+  {topic:'Reflexive', q:'We enjoyed ____ at the school fair.', opts:['ourselves','himself','herself','itself'], ans:0, exp:'enjoy oneself = สนุกกับตัวเอง → we → ourselves.'},
+  {topic:'Reflexive', q:'The twins looked at ____ in the mirror.', opts:['each other','themselves','himself','yourself'], ans:1, exp:'“ในกระจก” = มองตัวเอง → themselves (ไม่ใช่ each other).'},
+  {topic:'Reflexive', q:'He hurt ____ during the football match.', opts:['himself','herself','themselves','itself'], ans:0, exp:'he → himself.'},
+  {topic:'Reflexive', q:'Please help ____ to some cake, Tom.', opts:['yourself','himself','herself','themselves'], ans:0, exp:'สำนวน help yourself to … = หยิบทานได้เลย.'},
+  {topic:'Reflexive', q:'The robot can fix ____ when it breaks.', opts:['himself','itself','themselves','yourself'], ans:1, exp:'robot = it → itself.'},
+  {topic:'Reflexive', q:'The students organized the show by ____. ', opts:['themselves','himself','herself','itself'], ans:0, exp:'by themselves = ด้วยตัวเอง (they → themselves).'},
+  {topic:'Reflexive', q:'I taught ____ to play the guitar.', opts:['me','myself','himself','ourselves'], ans:1, exp:'I → myself; teach oneself = สอนตนเอง.'},
+
+  // ===== Possessives (15) =====
+  {topic:'Possessives', q:'This is ____ book.', opts:['my','mine','your','yours'], ans:0, alts:['your'], exp:'มีคำนามตามหลัง → ใช้ possessive adjective: my/your + noun (เช่น my book / your book).'},
+  {topic:'Possessives', q:'This book is ____.', opts:['my','mine','your','yours'], ans:1, alts:['yours'], exp:'ไม่มีคำนามตามหลัง → ใช้ possessive pronoun: mine หรือ yours (ขึ้นกับบริบท).'},
+  {topic:'Possessives', q:'Are these keys ____?', opts:['your','yours','you','yourself'], ans:1, exp:'ถาม “ของใคร” ไม่มีนามตามหลัง → yours.'},
+  {topic:'Possessives', q:'That house is ____.', opts:['them','their','theirs','they'], ans:2, exp:'ไม่มีนามตามหลัง → ใช้ theirs.'},
+  {topic:'Possessives', q:'We love ____ teacher.', opts:['our','ours','we','us'], ans:0, exp:'มีนามตามหลัง (teacher) → our teacher.'},
+  {topic:'Possessives', q:'The red bag is ____, not yours.', opts:['her','hers','my','mine'], ans:1, alts:['mine'], exp:'ไม่มีนามตามหลัง → hers (ไม่ใช่ her). “mine” ก็ถูกได้ถ้าต้องการสื่อว่าเป็นของผู้พูด.'},
+  {topic:'Possessives', q:'____ name is Tom.', opts:['He','Him','His','Himself'], ans:2, exp:'มีนามตามหลัง (name) → His name.'},
+  {topic:'Possessives', q:'The decision is ____.', opts:['her','hers','she','herself'], ans:1, exp:'หลัง be ไม่มีนามตาม → hers.'},
+  {topic:'Possessives', q:'Is that seat ____, Ben?', opts:['your','yours','you','yourself'], ans:1, exp:'ท้ายประโยค ไม่มีนามตาม → yours.'},
+  {topic:'Possessives', q:'They forgot ____ tickets at home.', opts:['their','theirs','them','they'], ans:0, exp:'มีนามตาม (tickets) → their tickets.'},
+  {topic:'Possessives', q:'The black cat licked ____ paw.', opts:['its','it\'s','their','theirs'], ans:0, exp:'possessive ของ it คือ its (ไม่ใช่ it’s = it is).'},
+  {topic:'Possessives', q:'This room is ____.', opts:['our','ours','we','us'], ans:1, exp:'ไม่มีนามตาม → ours.'},
+  {topic:'Possessives', q:'____ parents are doctors.', opts:['My','Mine','Me','I'], ans:0, exp:'มีนามตาม (parents) → My parents.'},
+  {topic:'Possessives', q:'That is not my phone. It\'s ____.', opts:['her','hers','she','herself'], ans:1, exp:'It’s = it is; ถัดมาไม่มีนามตาม → hers.'},
+  {topic:'Possessives', q:'The dog wagged ____ tail.', opts:['it\'s','its','their','theirs'], ans:1, exp:'ต้องใช้ its (แสดงความเป็นเจ้าของ).'},
+];
+
+const $ = s => document.querySelector(s);
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+function clone(x){ return JSON.parse(JSON.stringify(x)); }
+function fmtTime(d){ return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+function fmtDate(d){ return d.toLocaleDateString(); }
+
+let player = '';
+let seq = [];
+let idx = 0;
+let score = 0;
+let answered = [];
+
+function startGame(){
+  player = ($('#playerName').value || 'นักเรียน').trim();
+  $('#footerGame').textContent = `กำลังเล่น: ${player}`;
+
+  const base = clone(QUESTIONS);
+  const order = shuffle([...Array(base.length).keys()]);
+  seq = order.map(i => {
+    const q = base[i];
+    const opts = q.opts.map((t,i)=>({t,i}));
+    shuffle(opts);
+    const newOpts = opts.map(o=>o.t);
+    const newAns = opts.findIndex(o=>o.i===q.ans);
+    // carry alts through (as strings). They will be compared against displayed text.
+    const alts = q.alts ? [...q.alts] : null;
+    return {topic:q.topic, q:q.q, opts:newOpts, ans:newAns, exp:q.exp, alts};
+  });
+
+  idx=0; score=0; answered=new Array(seq.length).fill(false);
+  $('#start').classList.add('hidden');
+  $('#summary').classList.add('hidden');
+  $('#game').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ(){
+  const q = seq[idx];
+  $('#topicPill').textContent = q.topic;
+  $('#qtext').textContent = `${idx+1}. ${q.q}`;
+  $('#done').textContent = answered.filter(x=>x).length;
+  $('#total').textContent = seq.length;
+  $('#score').textContent = score;
+  $('#bar').style.width = (100*answered.filter(x=>x).length/seq.length).toFixed(1) + '%';
+
+  const olist = $('#olist');
+  olist.innerHTML = '';
+  ['A','B','C','D'].forEach((letter,k)=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.dataset.index = k;
+    div.innerHTML = `<b>${letter}.</b> ${q.opts[k]}`;
+    div.addEventListener('click', onChoose);
+    olist.appendChild(div);
+  });
+  const exp = $('#exp'); exp.classList.add('hidden'); exp.innerHTML='';
+  $('#btnNext').classList.add('hidden');
+}
+
+function onChoose(e){
+  const choice = Number(e.currentTarget.dataset.index);
+  const q = seq[idx];
+  document.querySelectorAll('.opt').forEach(el=>el.classList.add('disabled'));
+
+  const chosenText = q.opts[choice];
+  const ok = (choice===q.ans) || (q.alts && q.alts.includes(chosenText));
+
+  if(ok){ e.currentTarget.classList.add('correct'); score++; }
+  else{
+    e.currentTarget.classList.add('wrong');
+    const cor = document.querySelector(`.opt[data-index="${q.ans}"]`);
+    if(cor) cor.classList.add('correct');
+  }
+
+  if(!answered[idx]){
+    answered[idx]=true;
+    $('#done').textContent = answered.filter(x=>x).length;
+    $('#score').textContent = score;
+    $('#bar').style.width = (100*answered.filter(x=>x).length/seq.length).toFixed(1)+'%';
+  }
+
+  const exp = $('#exp');
+  // If picked an alternate correct answer, mention that in the explanation
+  const altNote = (q.alts && q.alts.includes(chosenText)) ? " (รับคำตอบนี้เป็นอีกทางเลือกที่ถูกต้อง)" : "";
+  exp.innerHTML = `<b>อธิบาย:</b> ${q.exp}${altNote}`;
+  exp.classList.remove('hidden');
+
+  const allDone = answered.every(x=>x);
+  if(allDone){ setTimeout(()=>finishGame(), 400); }
+  else{ $('#btnNext').classList.remove('hidden'); }
+}
+
+function nextQ(){
+  for(let k=1;k<=seq.length;k++){
+    const ni = (idx + k) % seq.length;
+    if(!answered[ni]){ idx = ni; break; }
+  }
+  renderQ();
+}
+
+function finishGame(){
+  $('#game').classList.add('hidden');
+  $('#summary').classList.remove('hidden');
+
+  $('#playerLine').textContent = `ผู้เล่น: ${player}`;
+  $('#finalScore').textContent = score;
+  $('#finalTotal').textContent = seq.length;
+
+  // save history
+  const key = STORAGE_PREFIX + player;
+  const now = new Date();
+  const rec = {score, total:seq.length, ts: now.toISOString()};
+  const hist = JSON.parse(localStorage.getItem(key) || '[]');
+  hist.push(rec);
+  localStorage.setItem(key, JSON.stringify(hist));
+
+  // render last 3
+  $('#statName').textContent = player;
+  const tbody = $('#historyBody'); tbody.innerHTML='';
+  const last3 = hist.slice(-3);
+  last3.forEach((r,i)=>{
+    const d = new Date(r.ts);
+    const roundNo = hist.length - last3.length + (i+1);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${roundNo}</td><td>${fmtDate(d)}</td><td>${fmtTime(d)}</td><td>${r.score}/${r.total}</td>`;
+    tbody.appendChild(tr);
+  });
+  if(last3.length===0){
+    const tr = document.createElement('tr'); tr.innerHTML = `<td colspan="4" class="muted">ยังไม่มีข้อมูล</td>`; tbody.appendChild(tr);
+  }
+
+  const firstPassIndex = hist.findIndex(r=>r.score>=PASS_SCORE);
+  document.getElementById('attemptSummary').innerHTML = (firstPassIndex>=0)
+    ? `ผ่านครั้งแรกในรอบที่ <b>${firstPassIndex+1}</b> (จากทั้งหมด ${hist.length} รอบของชื่อนี้)`
+    : `ยังไม่ผ่าน (เกณฑ์ผ่าน ${PASS_SCORE}/${seq.length}) ใน ${hist.length} รอบของชื่อนี้`;
+}
+
+document.getElementById('btnStart').addEventListener('click', startGame);
+document.getElementById('btnNext').addEventListener('click', nextQ);
+document.getElementById('btnPlayAgain').addEventListener('click', startGame);
+document.getElementById('btnBackStart').addEventListener('click', ()=>{
+  document.getElementById('summary').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+});
+</script>
+</body>
+</html>
